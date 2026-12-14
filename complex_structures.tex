@@ -1,0 +1,310 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,textwidth=390pt,textheight=592pt,top=1.4in,footskip=30pt]{geometry}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\cof}{\operatorname{cofib}}
+\newcommand{\sk}[2]{#1^{(#2)}}
+\newcommand{\Ga}{B\Gamma_n^{\C}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\R}{\mathbb R}
+\newtheorem{proposition}[theorem]{Proposition}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{Complex Structures on Open\\Almost Complex Manifolds}
+\author{}
+\date{}
+\begin{document}
+\maketitle\vspace{-2.5em}
+\begin{abstract}
+We show that every almost complex structure on an open manifold is homotopic to a complex structure. More generally, we show that every complex vector bundle of rank $n$ over a CW complex of dimension at most $2n$ is the normal bundle of a holomorphic Haefliger structure.
+\end{abstract}
+
+\section{Introduction}
+Suppose that the tangent bundle of a smooth manifold $M$ admits the structure of a complex vector bundle. Does $M$ admit the structure of a complex manifold? One can ask somewhat more. Given an almost complex structure $J$ on $M$, is there a complex structure on $M$ whose underlying almost complex structure is homotopic to $J$?
+
+In this paper we answer the latter question in the affirmative when $M$ is open. Here and throughout, a manifold is said to be open if it has empty boundary and none of its connected components is compact.
+
+\begin{theorem}\label{main}
+Let $M$ be an open manifold of dimension $2n$, $n\geq 1$. For every almost complex structure $J$ on $M$ there is a homotopy $J_t$ of almost complex structures on $M$ such that $J_0=J$ and $J_1$ is integrable.
+\end{theorem}
+
+In order to prove Theorem~\ref{main}, we first consider a question concerning complex vector bundles. Recall that the normal bundle of a holomorphic Haefliger structure of complex codimension $n$ is a complex vector bundle of rank $n$. We wish to determine under what circumstances a given complex vector bundle arises in this way.
+
+Let $\Gamma_n^{\C}$ have object space $\C^n$ and arrows the germs of local biholomorphisms. A basic open set of arrows consists of the germs of a fixed biholomorphism at points of an open subset of its domain. Differentiation gives a functor to $GL_n(\C)$, viewed as a one-object groupoid. Identify its classifying space with $B=BU(n)$ up to homotopy. Use the Schubert cell structure on $B$, and put $d=2n$.
+\begin{theorem}\label{thm}
+For $X=B^{(2n)}$ and its inclusion $\iota:X\to B$, there exists a map $\lambda:X\to\Ga$ with $\nu\lambda\simeq\iota$, where $\nu:\Ga\to B$ is the derivative map.
+\end{theorem}
+Indeed, given a complex vector bundle of rank $n$ over a CW complex of dimension at most $2n$, we may assume by cellular approximation that its classifying map takes values in $X$. Composing with $\lambda$ gives the desired Haefliger structure. In particular, this applies to $(TM,J)$ whether or not $M$ is open.
+
+\section{Holomorphic Haefliger structures}
+
+By the classification of numerable Haefliger cocycles \cite{H,JL}, a map to $\Ga$ represents, up to concordance, local maps $f_i:U_i\to\C^n$ with continuous transition germs carrying $f_j$ to $f_i$ and satisfying the cocycle law. Their derivatives glue the complex normal bundle. A homotopy between its classifying map and that of a prescribed bundle specifies a bundle identification up to homotopy.
+
+Represent a germ cocycle on $M$ by a neighborhood $W$ of a section $s:M\to W$ with a transversely holomorphic foliation $\mathcal F$ of complex codimension $n$. Its quotient $Q=TW/T\mathcal F$ pulls back to the specified normal bundle. Locally the charts of $W$ are open subsets of $U_i\times\C^n$ near graphs of the cocycle maps. Changes have form $(x,z)\mapsto(\phi_{ji}(x),\gamma_{ji}(z))$ locally with a fixed biholomorphic representative. This is the neighborhood construction in \cite{JL}, Section 4, equation (4.4). Only the neighborhood germ is needed. It works with a continuous initial section, which can be smoothed up to homotopy. On an analytic base with analytic coordinate changes these product changes are real analytic, regardless of the regularity of the initial graphs. Write $\rho:TW\to Q$ for the quotient.
+
+
+\begin{proof}[Proof of Theorem~\ref{main} assuming Theorem~\ref{thm}]
+A smooth triangulation of $M$ gives a $2n$-dimensional CW model. Apply Theorem~\ref{thm} to the cellular approximation of the classifying map of $(TM,J)$, and use the preceding neighborhood construction.
+A lift for $(TM,J)$ supplies a complex isomorphism $\beta:(TM,J)\to s^*Q$. Lift it to a real bundle map $TM\to TW$ over $s$. For maps $g:M\to W$ impose the first-order condition that $\rho\,dg$ is a real isomorphism. This is open and invariant under source diffeomorphisms. Gromov's open invariant theorem \cite{G} on a manifold without boundary or compact components supplies a homotopy of formal solutions $(g_t,A_t)$ to a genuine map. Put $B_t=\rho A_t$. Then
+\[
+ J_t=B_t^{-1}i B_t
+\]
+starts at the given $J$. At the endpoint the transverse projections composed with $g_1$ are local diffeomorphisms with biholomorphic transition germs. This proves integrability in the prescribed homotopy class. 
+The formal homotopy can be taken smooth in the source by relative smooth approximation in the open relation, keeping its smooth endpoints.
+\end{proof}
+Note that it is in applying Gromov's theorem to obtain a map transverse to $\mathcal F$ that we use the hypothesis that $M$ is open.
+
+\subsection*{Connectivity of the derivative fiber}
+\begin{proposition}\label{conn}
+The homotopy fiber $F$ of $\nu$ is $n$-connected.
+\end{proposition}
+This result is due to Landweber and Adachi \cite{L,A,Ad}. For completeness, we give a proof following the discussion in \cite[Section 7]{JL}.
+\begin{proof}
+Pulling the universal complex frame bundle back along $\nu$ models $F$. Thus maps to $F$ represent structures equipped with a framing of the normal bundle, up to framed concordance. The total space $\Ga$ is connected since its object space is connected, so $F$ is connected by simple connectivity of $B$.
+
+Take a framed structure on $S^j$ with $1\le j\le n$. Write $\tau:\C^n\to s^*Q$ for the framing, suppressing the trivial base factor. Let $P=S^j\times\R^{n-j}$ and extend the map and framing by projection. We will use the full $n$ real directions, even for $j<n$, to ensure uniqueness of holomorphic extensions from a maximally totally real germ.
+
+The real analytic map
+\[
+ w:P\to\C^j\times\C^{n-j},\qquad
+ w(t,x,y)=((1+it)x,y),\qquad t^2+|x|^2=1,
+\]
+has invertible complexified derivative $D w:\C\otimes TP\to\C^n$, where $D$ means complex-linear extension into the complex target. In fact a complex tangent vector $(a,v)$ in the first block in the kernel satisfies $(1+it)v=-iax$ and $ta+x\cdot v=0$. These give $(t+i(2t^2-1))a=0$, so $a=v=0$.
+
+Consider maps $g:P\to W$ for which $D_{\mathcal F}g$, the complex-linear extension of $\rho\,dg$, is invertible. This first-order relation is open and ample. In a principal slice fix the derivative on a real hyperplane. If its projected images are complex dependent the slice is empty. Otherwise the forbidden values of the remaining derivative are the inverse image of a complex hyperplane under $\rho$, of real codimension two. The complement is connected with full convex hull. A formal solution over $s\circ\mathrm{pr}$ is obtained by lifting $\tau\,dw$ through $\rho$. The open ample theorem \cite{G} gives a homotopy through formal solutions to a genuine one, including when $P=S^n$ is closed. Smooth the endpoint if needed and approximate it in $C^1$ near the compact core by a real analytic map \cite{W}. Openness preserves the formal homotopy after shrinking the neighborhood of the core.
+
+Along this homotopy the quotient derivatives, extended complex linearly and composed with $(Dw)^{-1}$, transport the original framing. At the endpoint choose transverse coordinates to obtain local real analytic maps $f_i$ into $\C^n$. The germs
+\[
+ \Phi_{i,p}=(f_i)_{\C}\circ(w_{\C})^{-1}
+ \quad\text{at } w(p)
+\]
+are defined using local complexification and the inverse branch through $p$. They vary continuously in the germ topology because one branch works locally. No global injectivity of $w$ is needed. The cocycle equation $f_i=\gamma_{ij}f_j$ extends as an identity of holomorphic germs by uniqueness from a real open set in the complexified source. Thus $\Phi_{i,p}$ identify the endpoint cocycle with the pullback of the standard chart by $w$. Their derivatives are precisely the transported frame in the transverse coordinates. Restrict to $S^j\times\{0\}$. The standard framed chart contracts by scaling its map to zero, so the given map to $F$ is freely nullhomotopic. The basepoint change acts by an isomorphism and therefore preserves zero. 
+\end{proof}
+
+\section{The stable obstruction}
+
+One might try to prove Theorem~\ref{thm} by showing that the obstruction to lifting $X\hookrightarrow B$ vanishes upon restriction to a maximal torus and then applying a transfer. The difficulty with this approach is that the Euler characteristic of the flag manifold is $n!$. In particular, at a prime dividing $n!$, even the vanishing of the restriction would leave a torsion problem.
+
+Instead, we will divide the obstruction by a sufficiently large power of $p$ and show that a particular choice of division vanishes upon pullback to a suitable space. We begin by explaining in which group we will carry out this division.
+
+We work in spectra over a space $Z$, equivalently $\mathrm{Fun}(Z,\Sp)$ with pointwise smash product. Brackets $[P,Q]_Z$ denote homotopy classes of maps there. Write $\Sph$ for the constant sphere, and use homotopy fibers, cofibers and derived sections throughout. Replace $\nu$ by a fibration $E\to B$. Set
+\[
+ U=\Sigma_B^\infty E_+,\qquad
+ D_0=\cof(U\xrightarrow{\epsilon}\Sph),\qquad
+ D=\tau_{\le d}D_0,\qquad e:\Sph\longrightarrow D.
+\]
+The augmentation collapses each fiber to the non-basepoint. A lift to $E$ supplies a specified nullhomotopy of $e$ by the cofiber construction. We will use the nullhomotopies themselves, including their behavior under change of groups.
+
+\begin{lemma}\label{stable}
+It suffices to kill $[e|_X]\in[\Sph,D]_X$ after localization at each prime.
+\end{lemma}
+\begin{proof}
+Sections on a finite CW complex commute with localization, by induction using finite homotopy limits in spectra. An abelian group element vanishing at all primes is zero. Since $X$ has dimension $d$, $[\Sph,D_0]_X\to[\Sph,D]_X$ is injective by connectivity of the truncation fiber. Thus the identity of $\Sph$ lifts to $U$ over $X$, with an augmentation homotopy. The space over $B$ of fiberwise stable elements of augmentation one receives a map from $E$. Choosing a basepoint separately in a single fiber identifies this map there with $F\to\Omega^\infty\Sigma^\infty F$ for pointed $F$. It is $(2n+1)$-connected by Freudenthal. Obstruction theory on $X$ lifts the stable section to a section of $E$.
+\end{proof}
+
+Fix a prime $p$. From now on localize spectra at $p$. Set
+\[
+ b=n!,\qquad m=p^{1+(d+1)v_p(b)}.\] We also put \[
+ R=D/m=\cof(D\xrightarrow{m}D),\qquad
+ L=\fib(\Sph\xrightarrow{\bar e}R).
+\]
+Here $\bar e$ is the reduction of $e$. The groups $\pi_iR$ vanish outside $[0,d+1]$ and are killed by $m^2$, by the cofiber sequence. A nullhomotopy of $\bar e$ is equivalently a lift of the identity through $L\to\Sph$ with specified augmentation homotopy. We call such a lift a splitting. Differences of splittings, including the homotopies, lie in $[\Sph,\Omega R]$. For transfer calculations one may work directly with maps to $L$ as follows. The space of maps to $L$ of invertible augmentation is the product of the splitting space and the space of units of $\Map(\Sph,\Sph)$, via normalization by the inverse augmentation. In particular equality of homotopy classes of these maps gives equality of the normalized splittings.
+
+Observe that a choice of nullhomotopy of $\bar e$ gives a class $a\in[\Sph,D]_B$ with $ma=[e]$, by the fiber sequence $D\xrightarrow{m}D\to R$. If on some test space the chosen nullhomotopy agrees up to homotopy with the reduction of an integral (here $p$-local) nullhomotopy of $e$, then $a$ restricts to zero there. This follows by viewing $a$ as the pair consisting of $e$ and the chosen path from its reduction to zero.
+
+\section{A choice compatible with finite subgroups}
+
+Let $T=U(1)^n$, $G=U(n)$ and $N=T\rtimes\mathfrak S_n$ its normalizer. Write $T_s=T[p^s]$ and $N^\delta$ for $N$ with the discrete topology. The group of linear germs fixing the origin supplies flat lifts for all discrete subgroups of $G$. Conjugation by a constant $g\in G$ gives a natural isomorphism by that same germ, lying over the usual conjugation homotopy in $BG$.
+
+\begin{lemma}\label{finite}
+There is a splitting over $B$ whose restriction to every $BT_s$ agrees with the flat splitting.
+\end{lemma}
+\begin{proof}
+We first show that the flat splitting extends over $B(N^\delta)$ to $BN$. Indeed $B(T^\delta)\to BT$ is a mod $p$ homology equivalence. Its homotopy fiber is $K((\mathbb R^n)^\delta,1)$, as follows by pulling back the universal covering of $T$. The positive integral homology groups of this fiber are exterior powers over $\Z$ of a rational vector space (pass to the filtered union of finitely generated subgroups), hence uniquely divisible. Comparing the two fibrations over $B\mathfrak S_n$ gives the same equivalence for the normalizers. Relative cohomology vanishes for every constant bounded $p$-power coefficient group, by filtering by powers of $p$ and applying the field universal coefficient theorem. All $\pi_iR$ come from the simply connected $B$. Postnikov induction thus makes restriction of section spectra of $R$ an equivalence. This extends the nullhomotopy.
+
+Let $q:BN\to B$ have fiber $K=G/N$. Write $V=\Sigma_B^\infty(BN)_+$. Under the adjunction for pullback, the splitting over $BN$ gives $v:V\to L$ of augmentation the collapse. Compose with the parametrized transfer $\Sph\to V$ and normalize. This is possible since $\chi(K)=n!/n!=1$, using the Schubert decomposition of $G/T$ and the free Weyl action. Explicitly, $V$ is dualizable since its fibers are finite suspension spectra \cite[Lemma 4.2]{ABG}. With dual $V^\vee$, the transfer is
+\[
+ t:\Sph\xrightarrow{\rm coev}V^\vee\wedge V
+ \xrightarrow{1\wedge\Delta}V^\vee\wedge V\wedge V
+ \xrightarrow{{\rm ev}\wedge1}V .
+\]
+Here $\Delta$ comes from the diagonal. Applying the collapse $\epsilon_V$ gives the trace of the identity, of degree one at each point, hence an equivalence of families. The normalized map is $vt(\epsilon_Vt)^{-1}$.
+
+To see that the splitting so obtained has the required property, we restrict to $BA$, $A=T_s$. The pulled-back family is the Borel family of the $A$-space $K$. By equivariant triangulation \cite{I}, $K$ is a finite $A$-CW complex. Its transfer in $\mathrm{Fun}(BA,\Sp)$ is the alternating sum over cells of the transfers of $A/H$ followed by their maps to $K$ at cell centers. Indeed the transfer is the trace with the diagonal as coefficient, additive for pushouts by additivity of generalized traces \cite[Lemma 6.4]{C}. Equivalently apply trace additivity to the cellular filtration with coaction into the whole $K_+$, contracting each disk to its center in the coefficient. For a $j$-cell the disk contributes the orbit transfer and its boundary contributes $\chi(S^{j-1})$ times that transfer, since the disk factor has trivial action. Their difference gives the sign $(-1)^j$, with empty boundary for $j=0$. The additivity used here holds before pushforward, as in the proof of \cite[Lemma 6.4]{C}.
+
+For a center $gN$ with stabilizer $H$, the reduction on $BH$ is $h\mapsto g^{-1}hg$ into $N^\delta$. The comparison over $BG$ is given by $g$. Conjugation by the linear germ $g$ therefore identifies the chosen splitting on the orbit with the restriction of the flat $A$-splitting, over that very comparison.
+
+In formulas, if $z:\Sph\to L$ denotes the flat splitting and $i:A/H\to K$ the center orbit, adjunction between induction and restriction identifies this comparison with
+\[
+ (v-z\epsilon_V)\Sigma^\infty i_+=0\quad\text{in }\mathrm{Fun}(BA,\Sp)
+\]
+up to homotopy. Summing over cells gives $(v-z\epsilon_V)t=0$. Thus after composition with the transfer, $v$ gives the flat splitting multiplied by the transferred augmentation in the homotopy category over $BA$. Normalization cancels this unit, as asserted.
+\end{proof}
+
+\section{Finite detection and holomorphic actions}
+
+Let $P=(BT)^{(d)}$. We use compatible cellular approximations $i_s:(BT_s)^{(d)}\to P$ of the inclusions on skeleta. They can be chosen by cellular approximation on the union using nested bar complexes for the finite groups.
+
+\begin{lemma}\label{detect}
+There exists $s$ depending only on $d,p,m$ such that for any local system of spectra $W$ on $P$ with homotopy groups concentrated in $[0,d]$ and killed by $m^2$, the restriction
+\[
+ [\Sph,W]_P\longrightarrow [\Sph,i_s^*W]_{(BT_s)^{(d)}}
+\]
+is injective.
+\end{lemma}
+\begin{proof}
+For a constant group $C$ killed by $m^2$, consider the relative cohomology of $BT_s\to BT$. Over $BT$ the fiber of this map of spaces is $T/T_s$. The relative Serre spectral sequence (replace the map by its fiberwise mapping cylinder) has coefficients $H^j(\mathrm{pt},T/T_s;C)=\widetilde H^{j-1}(T/T_s;C)$. Under $s\mapsto s+k$ the map on quotient tori is multiplication by $p^k$ in standard coordinates. On reduced cohomology in degree $l>0$ it acts by $p^{kl}$. Thus for $p^k$ divisible by $m^2$ the transition is zero on the second page. A composite of $d+2$ such transitions vanishes on relative cohomology through degree $d$, by the finite filtration.
+
+For the skeletal pair the same conclusion holds. The map from full to skeletal relative cohomology is onto through degree $d$, by the exact sequence of pairs, since $BT$ has no $(d+1)$-cells and $H^d(BT_s;C)$ injects into the cohomology of its $d$-skeleton. Equivalently, the relative cellular mapping cone cochains agree through degree $d$ and the input from $BT_s$ in degree $d+1$ still uses only its $d$-cells.
+
+Apply now the relative section spectral sequence to $W$ on the skeletal pairs. Its terms for total homotopy degree zero are $H^j(P,(BT_s)^{(d)};\pi_j W)$ for $0\le j\le d$, with constant coefficients since $P$ is simply connected. The preceding uniform bound and a second finite filtration argument show that the map on relative $\pi_0$ from stage $s$ to stage $1$ is zero for $s$ large enough, uniformly in $W$. A class restricting to zero at stage $s$ comes from this relative group, so it vanishes already on $P$.
+\end{proof}
+
+Fix the division $a$ of $e$ specified by Lemma \ref{finite}. Let $x_1,\dots,x_n$ be the coordinate characters of $T$, also denoting their first Chern classes. Choose $2n$ integral characters $w_j$ such that every $n$ are linearly independent over $\mathbb Q$ and
+\[
+ w_i\equiv x_i,\qquad w_{n+i}\equiv0\pmod {p^s}\qquad(1\le i\le n).
+\]
+We will impose stronger congruences below. To see that such a choice is possible, note that the tuples satisfying the congruences form a Zariski dense subset of the space of all tuples, whereas the vanishing of any one of the minors defines a proper closed subset.
+
+\begin{lemma}\label{toric}
+There is a map $g:P\to B$ with
+\[
+ [g^*\gamma_n]=\sum_{j=1}^{2n}[L_{w_j}]-n,\qquad g^*a=0,
+\]
+where $\gamma_n$ is the tautological bundle and $L_w$ the associated character line.
+\end{lemma}
+\begin{proof}
+Act on $\C^{2n}$ by $H=(\C^\times)^n$ with these weights. Let $V$ consist of points having at least $n$ nonzero coordinates. Its complement is a finite union of coordinate subspaces of complex codimension $n+1$, so $V$ is $2n$-connected by transversality. The orbit directions on $V$ have rank $n$.
+
+There is a holomorphic Haefliger structure on $ET\times_T V$ with normal bundle the equivariant quotient of $TV$ by the orbit directions. To see this, choose local holomorphic flow boxes for the $H$-action, with transverse projections to open subsets of $\C^n$. At an arrow $(t,z)$ of the action groupoid $T\ltimes V$, transport a local transversal through $z$ by $t$ and project to the target transversal. This defines an invertible holomorphic germ. The arrow map on the groupoid refined by the flow boxes is continuous for the germ topology: near $(t_0,z_0)$ the extra factor $tt_0^{-1}$ moves points inside target plaques, so the transverse coordinate change is given by the same local holomorphic map, evaluated at varying source points. Composition follows from plaque preservation. This gives the classifying map on the Borel construction, with the asserted derivative. Equivalently the same flow boxes give a germ cocycle on local trivializations of the Borel family. Since $H$ is abelian, the orbit subbundle is equivariantly trivial of rank $n$.
+
+Choose a section of $ET\times_T V\to BT$ over $P$ by connectivity. Its derivative gives $g$ and the displayed bundle formula. The genuine Haefliger lift gives a specified nullhomotopy of $g^*e$. Over $(BT_s)^{(d)}$ the section is homotopic through sections to the constant choice $(0,\ldots,0,1,\ldots,1)$ with $n$ final ones, since $V$ is $2n$-connected. This point is fixed by $T_s$, and the last $n$ coordinates carry the orbit tangent space there. The slice on which those coordinates are one has exactly the standard linear $T_s$-action. Thus the restricted lift is the flat lift, including the identification of its derivative.
+
+By Lemma \ref{finite} the reduced nullhomotopy and the chosen one on $B$ agree after restriction along $i_s$. Their difference lies in $[\Sph,g^*\Omega R]_P$. The spectrum $\Omega R$ has homotopy in $[0,d]$ since $F$ is connected. Lemma \ref{detect} kills the difference. This proves $g^*a=0$.
+\end{proof}
+
+\section{Extending the test map through a finite range}
+
+Put $h=n(n-1)$, $k=h+d+6$, and choose an even $l>k+2n^2+10$. We need $g$ to extend as a bundle map to $P_l=(BT)^{(l)}$. No extension of its holomorphic lift is required.
+
+\begin{lemma}\label{extend}
+The weights in Lemma \ref{toric} may be chosen so that $g$ extends up to homotopy to $g_l:P_l\to B$, with
+\[
+ g_l^* c_i=e_i(w_1,\ldots,w_{2n})\qquad(1\le i\le n)
+\]
+for elementary symmetric polynomials $e_i$. Moreover $g_l^*a=0$.
+\end{lemma}
+\begin{proof}
+The map $c:B\to\prod_{i=1}^n K(\Z,2i)$ of universal Chern classes is a rational equivalence between simply connected spaces of finite type. Its fiber is simply connected (use $c_1$ on $\pi_2$) with finite homotopy groups, by finite generation and the rational homotopy sequence.
+
+On $BT\times B(U(1)^{2n})$ use characters $x_1+y_1,\ldots,x_n+y_n,y_{n+1},\ldots,y_{2n}$, where the $y_j$ are the extra coordinates. The first $n$ elementary symmetric classes give a map to the product of Eilenberg--Mac Lane spaces, with a preferred lift on $BT\times\{*\}$ given by the standard representation. Lift relatively over the $l$-skeleton, allowing precomposition with multiplication on the second factor. At each step the obstruction is a relative class with finite constant coefficients. The relative cellular cohomology is spanned by monomials involving positive $y$-degree, so precomposition with multiplication by the exponent of the coefficient group kills the class. Use cellular representatives and pull back the existing partial lift before extending. Finitely many steps suffice. Further multiplication allows the resulting total multiplier $M$ to be divisible by $p^s$.
+
+Now substitute arbitrary integral linear forms in the $x_i$ for $y_j$, via a cellular approximation of the graph map. This realizes weights $x_i+M y_i$ and $M y_{n+i}$, among which we choose a generic tuple as before. On $P$ the resulting bundle agrees with that of Lemma \ref{toric}: the Chern classes agree, $K^0(P)$ is torsion-free by the even cells, and rank $n$ is in the cancellation range on a $2n$-complex by the connectivity of $BU(n)\to BU$. Finally a nullhomotopy of $g^*a$ extends over higher cells because $D$ is $d$-truncated (for a cell of dimension $j>d$ the obstruction is in $\pi_jD$).
+\end{proof}
+
+\begin{lemma}\label{flag}
+The homotopy fiber $Y$ of $g_l$ has, through degree $k+1$, the $\Z_{(p)}$-homology of $G/T$ as graded modules.
+\end{lemma}
+\begin{proof}
+Let $Z_j$ be the bundle of ordered orthonormal $j$-frames of $\xi=g_ l^*\gamma_n$, starting with $Z_0=P_ l$. The map $Z_j\to Z_{j-1}$ is the unit sphere bundle of the rank $u=n-j+1$ complex complement of the previous frame. Its Euler class is the pullback of $c_u(\xi)$, reducing modulo $p$ to $\sigma_u=e_u(x_1,\ldots,x_n)$. The final $Z_n$ models the homotopy fiber of $g_ l$.
+
+Set $S=\F_p[x_1,\dots,x_n]$ with $|x_i|=2$. The sequence $\sigma_n,\dots,\sigma_1$ is regular in this order over every $\F_p$. It is a homogeneous system of parameters in a polynomial ring since the simultaneous vanishing of all elementary symmetric functions forces all roots to be zero. The ring is Cohen--Macaulay. By induction, pullback identifies
+\[
+ H^q(Z_j;\F_p)=
+ \left(S/(\sigma_n,\ldots,\sigma_{n-j+1})\right)^q,\qquad q\le l-j .
+\]
+Indeed, the Gysin sequence has consecutive terms
+\[
+ H^{q-2u}(Z_{j-1})\xrightarrow{\sigma_u} H^q(Z_{j-1})
+ \longrightarrow H^q(Z_j)\longrightarrow H^{q-2u+1}(Z_{j-1})
+ \xrightarrow{\sigma_u} H^{q+1}(Z_{j-1}).
+\]
+The last map is injective in the stated range since $q+1\le l-(j-1)$. The first gives the indicated quotient. 
+
+The quotient for $j=n$ has Hilbert series
+\[
+ \frac{\prod_{i=1}^n(1-t^{2i})}{(1-t^2)^n}
+ =\prod_{i=1}^n(1+t^2+\cdots+t^{2(i-1)}).
+\]
+Its top degree is $h$ and the sum of coefficients is $n!$, as for the Schubert cells of $G/T$. The calculation extends through $k+2$. Each sphere bundle has finite CW type by induction. A $p$-torsion summand of integral homology in degree $i\le k+1$ would give nonzero mod $p$ homology in both degrees $i$ and $i+1$ by universal coefficients, contradicting vanishing in odd degrees. This proves the assertion.
+\end{proof}
+
+\section{A finite-range transfer}
+
+By Lemma~\ref{flag}, the homology of the fiber of $g_l$ agrees with that of the flag manifold in a range of degrees. Of course, this does not imply that the Euler characteristic of the fiber is $n!$. The following lemma allows us to use the Euler characteristic of the flag manifold nonetheless.
+
+\begin{lemma}\label{partial}
+Let $Z$ be a connected finite $d$-complex and $q:Y'\to Z$ a fibration. Suppose the fibers have finitely generated free $\Z_{(p)}$-homology through degree $k+1$, concentrated there in degrees $0$ to $h$, with $k>h+d+2$. Let $b$ be the alternating sum of those ranks. For any connective $p$-local parametrized spectrum $D'$ over $Z$ and $u\in[\Sph,D']_Z$ with $q^*u=0$ we have
+\[
+ b^{d+1}u=0.
+\]
+\end{lemma}
+\begin{proof}
+Put $A=\Sigma_Z^\infty Y'_+$, localized at $p$. We construct a parametrized finite approximation $j:P'\to A$, with fibers finite $p$-local cell spectra in degrees $0,\dots,h$, inducing homology isomorphisms through $k$.
+
+First work at one point. Build a finite spectrum mapping to $A_z$ by killing the successive relative homology groups through $h$. At degree $i$ the cofiber is $i$-connective and its $i$th homology is free. By stable Hurewicz, realize a basis by maps of $i$-spheres to the cofiber. Attach the corresponding cells to the source via the boundary maps, using the given relative classes to extend the map to $A_z$. The new cofiber is the old cofiber modulo those spheres, so its higher homology is unchanged. This also covers $i=0$ starting from the zero spectrum. At the end the cofiber has zero homology through $k$, hence zero homotopy through $k$ by connectivity and stable Hurewicz.
+
+To assemble the choices, consider at each $z$ the space of such approximations with equivalences over $A_z$ as morphisms, that is, the core of the indicated full subcategory of the slice. This varies functorially under equivalences of $A_z$. For two objects $P_1\to A_z\leftarrow P_2$, the space of arrows over $A_z$ is a homotopy fiber of
+\[
+ \Map(P_1,P_2)\longrightarrow \Map(P_1,A_z).
+\]
+This map is at least $(k-h)$-connected by the cell bound and the connectivity of $P_2\to A_z$. Every such arrow is an equivalence since it induces an isomorphism on all $p$-local homology of the two finite connective spectra. Hence the core is nonempty, connected and at least $(k-h)$-connected by its path spaces. It admits a section over $Z$, giving $j$. In particular $P'$ is dualizable fiberwise and hence in the functor category.
+
+Since $q^*u=0$, applying the left adjoint $q_!$ to pullback and using the projection formula gives
+\[
+ A\wedge u:A\longrightarrow A\wedge D'\simeq q_!q^*D'
+ \quad\text{nullhomotopic}.
+\]
+Indeed $q_!$ takes the homotopy colimit over each fiber, and smash product commutes with these colimits. Thus $(j\wedge 1)(1_{P'}\wedge u)=0$. The map
+\[
+ [P',P'\wedge D']_Z\longrightarrow[P',A\wedge D']_Z
+\]
+is injective. The cofiber of $j$ is $(k+1)$-connective fiberwise by stable Hurewicz, and smashing with $D'$ preserves this bound. Mapping out of $P'_z$ costs at most $h$ degrees by its cell filtration, and taking sections costs at most $d$ more by cellular induction. Hence the cofiber of the map of mapping spectra is at least $(k+1-h-d)$-connective, which suffices.
+
+We obtain $1_{P'}\wedge u=0$. Composing with coevaluation and evaluation of the dual pair gives
+\[
+ 0=\tr_{P'}(1_{P'}\wedge u)=u\,\chi_Z(P'),\qquad
+ \chi_Z(P')=\tr_{P'}(1_{P'}).
+\]
+On each fiber the latter has degree $b$, computed by rational homology since $\Z_{(p)}$ embeds into $\mathbb Q$. In the endomorphism ring of $\Sph$ over $Z$, write $\chi_Z(P')=b+\alpha$. The class $\alpha$ vanishes on the zero-skeleton, so $\alpha^{d+1}=0$ by multiplicativity of the skeletal filtration of stable cohomotopy (or cellular approximation of the iterated diagonal). Thus $b^{d+1}u=(-1)^{d+1}u\alpha^{d+1}=0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm}}
+
+Pull $g_l$ back homotopically along $X\hookrightarrow B$. The resulting fibration over $X$ has fiber as in Lemma \ref{flag}, and $a|_X$ pulls back to zero by Lemma \ref{extend}. Lemma \ref{partial} gives
+\[
+ (n!)^{d+1}a|_X=0.
+\]
+Since we are working at $p$, the chosen $m$ is a multiple of $(n!)^{d+1}$ in $\Z_{(p)}$. Therefore $[e|_X]=m a|_X=0$. This holds for each prime, proving Theorem \ref{thm} by Lemma \ref{stable}. \hfill$\square$
+
+\medskip
+\noindent\textit{Remark.} It is important here that the class which is annihilated by $(n!)^{d+1}$ is the division $a|_X$ chosen in Lemma~\ref{finite}. Indeed, an element of $\mathbb Q/\mathbb Z$ of order $p$ is divisible by arbitrarily large powers of $p$. Thus proving separately that the obstruction is divisible and that it is annihilated by a power of $n!$ would not suffice when $p$ divides $n!$.
+
+\clearpage\small
+\begin{thebibliography}{9}
+\bibitem{H} A. Haefliger, Homotopy and integrability, Lecture Notes in Math. 197 (1971), 133--163.
+\bibitem{L} P. S. Landweber, Complex structures on open manifolds, Topology 13 (1974), 69--75.
+\bibitem{A} M. Adachi, A note on complex structures on open manifolds, J. Math. Kyoto Univ. 17 (1977), 35--46.
+\bibitem{Ad} M. Adachi, A note on $\Gamma_n^c$-structures, J. Math. Kyoto Univ. 31 (1991), 583--591, introductory notes (2)--(3).
+\bibitem{ABG} M. Ando, A. J. Blumberg and D. Gepner, Parametrized spectra, multiplicative Thom spectra and the twisted Umkehr map, Geom. Topol. 22 (2018), 3761--3825, Section 4.1.
+\bibitem{C} S. Carmeli, B. Cnossen, M. Ramzi and L. Yanovski, Characters and transfer maps via categorified traces, Forum Math. Sigma 13 (2025), e93, Lemma 6.4.
+\bibitem{I} S. Illman, The equivariant triangulation theorem for actions of compact Lie groups, Math. Ann. 262 (1983), 487--501.
+\bibitem{JL} H. Jacobowitz and P. Landweber, \href{https://arxiv.org/pdf/1405.1746}{CR structures on open manifolds}, Sections 4 and 7 and Remark 3.
+\bibitem{G} M. Gromov, Partial Differential Relations (1986). See also Y. Eliashberg and N. Mishachev, Introduction to the $h$-Principle, open invariant relations and convex integration for open ample relations.
+\bibitem{W} J. Winkelmann, \href{https://arxiv.org/pdf/math/0305170}{Non-degenerate maps and sets}, Theorem 2, real analytic approximation.
+\end{thebibliography}
+\end{document}
